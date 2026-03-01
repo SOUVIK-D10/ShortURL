@@ -1,0 +1,7 @@
+package com.SkyLightlabs.shorturl.Exception;
+
+public class AuthorizationFailureException extends Exception {
+    public AuthorizationFailureException(String msg){
+        super(msg);
+    }
+}
