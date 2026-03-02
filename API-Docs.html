@@ -159,40 +159,40 @@
         <section id="overview">
             <h1>ShortURL API Reference</h1>
              <p>They are divided into 3 parts    : redirect type, CRUD type/Manage type, Auth/User type  .</p>
-             <p><strong>General URL:</strong> <code>http://localhost:8080/shorturl/</code>   </p>
-            <p><strong>Note:</strong> No authentication for public end points and if you give system returns 403. Put <code>-</code> for custom code at start. User of request is determined automatically.</p>
+             <p>General URL: http://localhost:8080/shorturl/   </p>
+            <p>Note: No authentication for public end points and if you give system returns 403. Put - for custom code at start. User of request is determined automatically.</p>
         </section>
 
         <section id="manage">
             <h2>Manage Type</h2>
-            <p>Opening endpoint <code>/my</code>.  Used to manage the list of URLs a person can have  .  Like creating new short URLs, deleting, deactivating, updating, and getting a list  .</p>
+            <p>Opening endpoint /my.  Used to manage the list of URLs a person can have  .  Like creating new short URLs, deleting, deactivating, updating, and getting a list  .</p>
 
             <div class="endpoint" id="new">
                 <h3><span class="method m-post">POST</span> /new</h3>
                  <p>Use to create a new link  .  The system only allows 10 links to be per account  .</p>
-                 <p><strong>Status:</strong> 201 Created   </p>
+                 <p>Status: 201 Created   </p>
                 <div class="code-block-wrapper">
                     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-<pre><code>{
+<pre>{
   "url": "for long URL, (required)",
   "customCode": "for custom code(if any)",
   "expiration": "for setting an expiry(if any)"
-}</code></pre>
+}</pre>
                 </div>
                 <ul>
-                     <li><strong>429 Error:</strong> URL limit reached   </li>
-                     <li><strong>409 Error:</strong> Custom Code already exists   </li>
-                     <li><strong>400 Error:</strong> Invalid Field in Request Body   </li>
+                     <li>429 Error: URL limit reached   </li>
+                     <li>409 Error: Custom Code already exists   </li>
+                     <li>400 Error: Invalid Field in Request Body   </li>
                 </ul>
             </div>
 
             <div class="endpoint" id="update">
                 <h3><span class="method m-put">PUT</span> /update</h3>
                  <p>Use to update details of an existing list  .  "custom" property should be set only if code is changed otherwise false  .</p>
-                 <p><strong>Status:</strong> 200 OK   </p>
+                 <p>Status: 200 OK   </p>
                 <div class="code-block-wrapper">
                     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-<pre><code>{
+<pre>{
   "id": "put id of data",
   "longUrl": "you can set destination URL",
   "shortCode": "you can set custom code",
@@ -200,87 +200,87 @@
   "expiresAt": "Date time when code expires",
   "active": "to set activate or deactivate with true/false",
   "custom": true // set only if code changed
-}</code></pre>
+}</pre>
                 </div>
                 <ul>
-                     <li><strong>400 Error:</strong> custom is true but code is same     OR Invalid Field in Request Body   </li>
-                     <li><strong>409 Error:</strong> custom code already exists   </li>
-                     <li><strong>401 Error:</strong> Wrong URL Id/ User is not permitted to use it   </li>
+                     <li>400 Error: custom is true but code is same     OR Invalid Field in Request Body   </li>
+                     <li>409 Error: custom code already exists   </li>
+                     <li>401 Error: Wrong URL Id/ User is not permitted to use it   </li>
                 </ul>
             </div>
 
             <div class="endpoint" id="delete">
                 <h3><span class="method m-delete">DELETE</span> /delete</h3>
                  <p>Use to delete an existing URL  .</p>
-                 <p><strong>Status:</strong> 200 OK   </p>
-                 <p><strong>Parameters:</strong> <code>id</code> (not optional) to select the id of url you want to delete  .</p>
-                 <p><strong>Error 401:</strong> Wrong URL Id/ User is not permitted to use it  .</p>
+                 <p>Status: 200 OK   </p>
+                 <p>Parameters: id (not optional) to select the id of url you want to delete  .</p>
+                 <p>Error 401: Wrong URL Id/ User is not permitted to use it  .</p>
             </div>
 
             <div class="endpoint" id="link">
                 <h3><span class="method m-get">GET</span> /link</h3>
                  <p>Use to get an existing URL in its all allowed data  .</p>
-                 <p><strong>Parameters:</strong> <code>id</code> (not optional) to select the id of url you want to get details  .</p>
-                 <p><strong>Error 401:</strong> Wrong URL Id/ User is not permitted to use it  .</p>
+                 <p>Parameters: id (not optional) to select the id of url you want to get details  .</p>
+                 <p>Error 401: Wrong URL Id/ User is not permitted to use it  .</p>
             </div>
 
             <div class="endpoint" id="all">
                 <h3><span class="method m-get">GET</span> /all</h3>
                  <p>Use to get all urls  .</p>
-                <p><strong>Status:</strong> 200 OK</p>
-                <p><strong>Query Parameters:</strong></p>
+                <p>Status: 200 OK</p>
+                <p>Query Parameters:</p>
                 <ul>
-                     <li><code>page</code> (optional): page number (starting from 0)     | default value 0   </li>
-                     <li><code>size</code> (optional): number of links per page | default 0     | maximum 10 , if any invalid value is sent it will fall back to default value   </li>
-                     <li><code>sortby</code> (optional): field by which the data must be sorted     | default id   </li>
-                     <li><code>direction</code> (optional): the direction of sort(asc/desc) | default ascending     | any invalid value fall back to default   </li>
+                     <li>page (optional): page number (starting from 0)     | default value 0   </li>
+                     <li>size (optional): number of links per page | default 0     | maximum 10 , if any invalid value is sent it will fall back to default value   </li>
+                     <li>sortby (optional): field by which the data must be sorted     | default id   </li>
+                     <li>direction (optional): the direction of sort(asc/desc) | default ascending     | any invalid value fall back to default   </li>
                 </ul>
-                 <p><strong>Errors:</strong> 403 (Wrong Field for shortby) or 200 but Blank (parameter issue/no data stored)  .</p>
+                 <p>Errors: 403 (Wrong Field for shortby) or 200 but Blank (parameter issue/no data stored)  .</p>
             </div>
         </section>
 
         <section id="auth">
             <h2>Auth/User Type</h2>
-            <p>Opening endpoint <code>/user</code>.  This is used to control the authentication and authorization of user  .  Use for login,logout,register,refresh  .</p>
+            <p>Opening endpoint /user.  This is used to control the authentication and authorization of user  .  Use for login,logout,register,refresh  .</p>
 
             <div class="endpoint" id="register">
                 <h3><span class="method m-post">POST</span> /register (Public)</h3>
                  <p>Use to register new user  .</p>
-                 <p><strong>Status:</strong> 201 Created   </p>
+                 <p>Status: 201 Created   </p>
                 <div class="code-block-wrapper">
                     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-<pre><code>{
+<pre>{
   "email": "for email",
   "password": "for password"
-}</code></pre>
+}</pre>
                 </div>
             </div>
 
             <div class="endpoint" id="login">
                 <h3><span class="method m-post">POST</span> /login (Public)</h3>
                  <p>Use to login, after login you get your 1st refresh token  .</p>
-                <p><strong>Status:</strong> 200 OK</p>
+                <p>Status: 200 OK</p>
                  <p>Put this in Authentication header in format Bearer ?token?  .  Put this in refresh-token header only token in value nothing else  .</p>
             </div>
 
             <div class="endpoint" id="refresh">
                 <h3><span class="method m-post">POST</span> /refresh (Public)</h3>
                  <p>Use to refresh to generate new access and refresh token  .</p>
-                <p><strong>Header:</strong> <code>refresh-token</code></p>
+                <p>Header: refresh-token</p>
                  <p>Put this in Authentication header in format Bearer ?token?  .  Put this in refresh-token header only token in value nothing else  .</p>
             </div>
 
             <div class="endpoint" id="logout">
                 <h3><span class="method m-post">POST</span> /logout</h3>
                  <p>To close the session/ logout the user  .  It deletes the refresh token  .</p>
-                 <p><strong>Error 401:</strong> Incorrect User  .</p>
+                 <p>Error 401: Incorrect User  .</p>
             </div>
         </section>
 
         <section id="redirect">
             <h2>Redirect Type</h2>
-            <p>Public redirect endpoints <code>/{code}</code>.  Use <code>-{code}</code> format for custom code else code will auto generate if not custom  .  Click counts increases with each click  .</p>
-             <p><strong>Error:</strong> Any problem you get 404  .</p>
+            <p>Public redirect endpoints /{code}.  Use -{code} format for custom code else code will auto generate if not custom  .  Click counts increases with each click  .</p>
+             <p>Error: Any problem you get 404  .</p>
         </section>
     </main>
 
